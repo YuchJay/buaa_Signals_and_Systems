@@ -3,7 +3,7 @@
 \chapter{离散时间傅里叶变换}
 \label{chap:dtft}
 
-离散时间信号的时域下标是整数，频率却可以连续变化。\keyterm{离散时间傅里叶变换（discrete-time Fourier transform, DTFT）}就用连续频率描述序列里的各复指数分量。本章写 $X(\e^{\iu\omega})$。它和有限点\keyterm{离散傅里叶变换（DFT）}不是一回事：DTFT 的频域连续，DFT 的时域、频域都是有限数组。
+离散时间信号的时域下标是整数，频率却可以连续变化。\keyterm{离散时间傅里叶变换（discrete-time Fourier transform, DTFT）}就用连续频率描述序列里的各复指数分量。本章写作 $X(\e^{\iu\omega})$。它和有限点\keyterm{离散傅里叶变换（DFT）}不是一回事：DTFT 的频域连续，DFT 的时域、频域都是有限数组。
 
 \section{定义、周期性与收敛}
 \label{sec:dtft-definition}
@@ -25,7 +25,7 @@
   记作 $x[n]\fourierpair X(\e^{\iu\omega})$。其中 $\omega$ 是离散时间角频率，单位为 $\mathrm{rad/sample}$，即每个样值间隔的弧度数。上述和式与积分\blue{须在相应的收敛意义下解释}。
 \end{definition}
 
-正变换是求和，\red{逆变换是连续频率上的积分}。$\e^{\iu\omega}$ 表示频谱在单位圆上取值：绕一圈回到原处，频谱重复，但\red{$\omega$ 本身仍连续}。幅度谱和相位谱照\cref{sec:ctft-magnitude-phase} 定义，只需把 $X(\iu\omega)$ 换成 $X(\e^{\iu\omega})$。
+正变换是求和，\red{逆变换是连续频率上的积分}。$\e^{\iu\omega}$ 表示频谱在单位圆上取值：绕一圈回到原处，频谱重复，但 \red{$\omega$ 本身仍连续}。幅度谱和相位谱照\cref{sec:ctft-magnitude-phase} 定义，只需把 $X(\iu\omega)$ 换成 $X(\e^{\iu\omega})$。
 
 在 $\sum_n|x[n]|<\infty$ 时，将正变换代入逆变换，可交换求和与积分：
 \begin{align*}
@@ -564,8 +564,8 @@ $N\cdot(2\pi/N)/(2\pi)=1$，可用来核对权重。
 
 对任意实数 $\omega_0$，
 \begin{equation}
-  \e^{\iu\omega_0 n}x[n]\fourierpair
-  X\bigl(\e^{\iu(\omega-\omega_0)}\bigr).
+  \boxed{\e^{\iu\omega_0 n}x[n]\fourierpair
+  X\bigl(\e^{\iu(\omega-\omega_0)}\bigr)}.
   \label{eq:dtft-frequency-shift}
 \end{equation}
 直接合并指数：

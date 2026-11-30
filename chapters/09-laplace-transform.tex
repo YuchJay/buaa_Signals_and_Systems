@@ -4,7 +4,7 @@
 \chapter{拉普拉斯变换与连续时间系统}
 \label{chap:laplace-transform}
 
-本章把一条线串起来：微分方程给出输入输出关系，拉氏变换把求导变成乘法，系统函数把关系收成一个有理式，积分器方框图再把有理式画成结构。做题先分清初始条件：零状态响应用双边变换或 $H(s)X(s)$，带初值用单边变换，两部分的来源不要混。
+本章把一条线串起来：微分方程给出输入输出关系，拉氏变换把求导变成乘法，系统函数把关系收成一个有理式，反变换再把有理式还原成时间信号，积分器方框图最后把有理式画成结构。做题先分清初始条件：零状态响应用双边变换或 $H(s)X(s)$，带初值用单边变换，两部分的来源不要混。
 
 \section{用微分方程描述因果 LTI 系统}
 \label{sec:ct-differential-equation}
@@ -203,7 +203,7 @@ $y_{\mathrm h}(t)$ 是齐次解，即右端取零后方程
 \section{双边拉普拉斯变换与收敛域}
 \label{sec:laplace-definition-roc}
 
-连续时间傅里叶变换只沿虚轴考察复指数 $e^{st}$，其中 $s=\iu\omega$。把指数中的参数推广到整个复平面，便得到拉普拉斯变换。它可用于傅里叶变换不存在的信号，也把微分方程中的求导运算转成代数运算。
+连续时间傅里叶变换只沿虚轴考察复指数 $\e^{st}$，其中 $s=\iu\omega$。把指数中的参数推广到整个复平面，便得到拉普拉斯变换。它可用于傅里叶变换不存在的信号，也可把微分方程中的求导运算转成代数运算。
 
 \subsection{定义及其与傅里叶变换的关系}
 \label{subsec:laplace-definition}
@@ -253,16 +253,16 @@ $y_{\mathrm h}(t)$ 是齐次解，即右端取零后方程
 
 取实数 $a$。对右边信号 $x(t)=\e^{-at}\stepfun(t)$，
 \begin{align}
-  X(s)
-  &=\int_0^\infty \e^{-(s+a)t}\dd t
-   =\frac{1}{s+a}, \qquad \operatorname{Re}\{s\}>-a.
+  \boxed{X(s)
+  =\int_0^\infty \e^{-(s+a)t}\dd t
+  =\frac{1}{s+a}, \qquad \operatorname{Re}\{s\}>-a}.
   \label{eq:laplace-right-exponential}
 \end{align}
 当 $\operatorname{Re}\{s\}>-a$ 时，被积函数随 $t\to+\infty$ 衰减；\blue{等号处不衰减}，积分不收敛。对左边信号 $x(t)=-\e^{-at}\stepfun(-t)$，
 \begin{align}
-  X(s)
-  &=-\int_{-\infty}^{0}\e^{-(s+a)t}\dd t
-   =\frac{1}{s+a}, \qquad \operatorname{Re}\{s\}<-a.
+  \boxed{X(s)
+  =-\int_{-\infty}^{0}\e^{-(s+a)t}\dd t
+  =\frac{1}{s+a}, \qquad \operatorname{Re}\{s\}<-a}.
   \label{eq:laplace-left-exponential}
 \end{align}
 第二个积分在 $t\to-\infty$ 时收敛，要求 $\operatorname{Re}\{s+a\}<0$。两种信号对应相同的代数式，但一个从右侧收敛，一个从左侧收敛；\red{只看代数式，定不出是哪一个信号}。
@@ -309,13 +309,49 @@ ROC 是两项收敛半平面的交集。它落在两条竖直边界之间，说�
 \[
   \left|\e^{-st}\right|=\e^{-\sigma t},
 \]
-被积函数的绝对值与 $\omega$ 无关。一个实部值 $\sigma$ 若使积分收敛，那么整条直线 $s=\sigma+\iu\omega$ 都属于 ROC；\red{ROC 边界平行于虚轴}。
+被积函数的绝对值与 $\omega$ 无关（由欧拉公式可得）。一个实部值 $\sigma$ 若使积分收敛，那么整条直线 $s=\sigma+\iu\omega$ 都属于 ROC；\red{ROC 边界平行于虚轴}。
+
+例如 $x(t)=\e^{-t}\stepfun(t)$ 在 $\sigma=0$ 时绝对可积，所以 $s=0$、$s=2\iu$、$s=-100\iu$ 都在 ROC 内；改变虚部只增加振荡，不改变绝对值。
 
 \begin{itemize}
   \item 若 $x(t)$ 只在有限时间区间内非零，且在该区间绝对可积，则任意有限 $\sigma$ 下指数权重有界，ROC 为整个 $s$ 平面。
-  \item 若 $x(t)$ 是有理拉普拉斯变换对应的右边信号，ROC 位于最右极点的右侧；对一般右边信号，若其在 $\sigma_0$ 处收敛，则所有 $\sigma>\sigma_0$ 也收敛。
-  \item 对应地，有理变换的左边信号 ROC 位于最左极点的左侧。若信号在 $\sigma_0$ 处收敛，则所有 $\sigma<\sigma_0$ 也收敛。
-  \item 双边信号的 ROC 可为夹在两条竖直边界之间的带状区域。有理变换的 ROC 不含其极点，有限边界落在极点所在的竖直线上。
+
+  例如宽度为 $1$ 的矩形 $x(t)=\stepfun(t)-\stepfun(t-1)$：
+  \[
+    X(s)=\int_0^1\e^{-st}\dd t
+      =\frac{1-\e^{-s}}{s}\quad(s\ne0),\qquad X(0)=1.
+  \]
+  积分区间有限，$\sigma$ 取正、零或负都收敛。式中 $s=0$ 是\red{可去奇点，不是极点}，补值后 ROC 仍是全平面。
+
+  \item 若 $x(t)$ 是有理拉普拉斯变换对应的右边信号，ROC 位于\red{最右极点的右侧}；对一般右边信号，若其在 $\sigma_0$ 处收敛，则所有 $\sigma>\sigma_0$ 也收敛。
+
+  例如 $x(t)=(\e^{-t}+\e^{-3t})\stepfun(t)$：
+  \[
+    X(s)=\frac1{s+1}+\frac1{s+3},\qquad
+    \sigma>-1\ \text{且}\ \sigma>-3
+      \ \Longrightarrow\ \sigma>-1.
+  \]
+  两项要同时收敛，故取两个右半平面的交集；最右极点 $-1$ 决定边界。$\sigma=-2$ 虽在极点 $-3$ 的右侧，第一项仍增长，积分发散。
+
+  \item 对应地，有理变换的左边信号 ROC 位于\red{最左极点的左侧}。若信号在 $\sigma_0$ 处收敛，则所有 $\sigma<\sigma_0$ 也收敛。
+
+  例如 $x(t)=(\e^{-t}+\e^{-3t})\stepfun(-t)$：
+  \[
+    X(s)=-\frac1{s+1}-\frac1{s+3},\qquad
+    \sigma<-1\ \text{且}\ \sigma<-3
+      \ \Longrightarrow\ \sigma<-3.
+  \]
+  这次取两个左半平面的交集，边界由最左极点 $-3$ 决定。与右边信号比较，可记成\hl{右边取右侧，左边取左侧}。
+
+  \item 双边信号的 ROC 可为夹在两条竖直边界之间的带状区域。有理变换的 ROC \red{不含其极点}，有限边界落在极点所在的竖直线上。
+
+  例如 $x(t)=\e^{-t}\stepfun(t)+\e^{2t}\stepfun(-t)$：
+  \[
+    X(s)=\frac1{s+1}+\frac1{2-s},\qquad
+    \sigma>-1\ \text{且}\ \sigma<2
+      \ \Longrightarrow\ -1<\sigma<2.
+  \]
+  右边部分给出左边界，左边部分给出右边界。两端 $\sigma=-1,2$ 各有一侧不再衰减，故两条边界线都不属于 ROC；它们之间的整条竖直直线则都属于 ROC。
 \end{itemize}
 
 稳定性也能从 ROC 作初步检查。连续时间 LTI 系统 BIBO 稳定的充要条件是
@@ -323,6 +359,15 @@ ROC 是两项收敛半平面的交集。它落在两条竖直边界之间，说�
   \int_{-\infty}^{\infty}|h(t)|\dd t<\infty.
 \]
 \blue{检查虚轴是否在 ROC 内}。当 $X(s)=H(s)$ 是冲激响应 $h(t)$ 的拉普拉斯变换时，本章按绝对收敛定义 ROC，因此虚轴属于 ROC 等价于 $h(t)$ 绝对可积，也就等价于系统 BIBO 稳定。\hl{虚轴在 ROC 内才稳定}。于是\red{稳定系统的 ROC 包含虚轴}；虚轴不在 ROC 中时，系统不稳定。
+
+例如上面的双边信号若作为 $h(t)$，其 ROC 为 $-1<\sigma<2$，包含虚轴；直接核对也有
+\[
+  \int_{-\infty}^{\infty}|h(t)|\dd t
+    =\int_0^\infty\e^{-t}\dd t
+      +\int_{-\infty}^0\e^{2t}\dd t
+    =1+\frac12<\infty,
+\]
+所以系统稳定。对照 $h(t)=\stepfun(t)$：ROC 为 $\sigma>0$，虚轴恰在边界上，$\int|h(t)|\dd t=\infty$，系统不稳定。\red{在边界上不算包含}。
 
 \section{常见的拉氏变换与基本性质}
 \label{sec:laplace-common-pairs-properties}
@@ -596,6 +641,203 @@ $\lim_{s\to0}sX(s)=x(\infty)$。对有理变换，前述极点条件是检查终
   \]
   先算单个脉冲，再乘重复因子，可以避免直接对无限多个周期逐段积分。
 \end{example}
+
+\section{拉普拉斯反变换}
+\label{sec:laplace-inverse-transform}
+
+已知 $X(s)$ 和 ROC，求回 $x(t)$。常用方法是\red{查表、部分分式和留数法}；先用 ROC 确定左右边，再计算各项系数。只给代数式时，反变换一般不唯一，见\cref{subsec:laplace-exponential-examples}。
+
+\subsection{查表与部分分式法}
+\label{subsec:laplace-inverse-partial-fractions}
+
+查表时先配成已知变换对。例如
+\[
+  X(s)=\frac{s+2}{(s+1)^2+4},\qquad \operatorname{Re}\{s\}>-1,
+\]
+将分子写成 $(s+1)+1$，再用正余弦及 $s$ 域平移：
+\[
+  x(t)=\e^{-t}\left(\cos(2t)+\frac12\sin(2t)\right)\stepfun(t).
+\]
+分母中的 $s+1$ 对应时域因子 $\e^{-t}$；分子里的 $1$ 写成 $\frac12\cdot2$，再分别读取余弦与正弦项。
+
+对\blue{真有理函数}（分子次数低于分母），约去公因子、分解分母后，作\keyterm{部分分式展开（partial-fraction expansion）}：
+\begin{equation}
+  X(s)=\sum_k\sum_{r=1}^{m_k}\frac{A_{k,r}}{(s-p_k)^r}.
+  \label{eq:laplace-inverse-partial-fractions}
+\end{equation}
+其中 $p_k$ 为极点，$m_k$ 为阶数。$m$ 重极点一般要列全 $1/(s-p),\ldots,1/(s-p)^m$，只留最高次项会漏掉低次系数。
+对 $m_k$ 重极点，各阶系数由消去重因子后的极限给出：
+\begin{equation}
+  A_{k,r}=\frac{1}{(m_k-r)!}
+    \lim_{s\to p_k}\frac{\dd^{m_k-r}}{\dd s^{m_k-r}}
+    \left[(s-p_k)^{m_k}X(s)\right],
+  \qquad r=1,\ldots,m_k.
+  \label{eq:laplace-repeated-pole-coefficient}
+\end{equation}
+一阶极点取 $r=m_k=1$，公式退化为\hl{乘去该因子，再代入极点}：
+\begin{equation}
+  A_{k,1}=\lim_{s\to p_k}(s-p_k)X(s).
+  \label{eq:laplace-simple-pole-coefficient}
+\end{equation}
+
+每一项按 ROC 选左右边。对正整数 $r$，
+\begin{equation}
+  \frac{A}{(s-p)^r}
+  \xleftrightarrow{\ \LT^{-1}\ }
+  \begin{cases}
+    \displaystyle A\frac{t^{r-1}}{(r-1)!}\e^{pt}\stepfun(t),
+       &\operatorname{Re}\{s\}>\operatorname{Re}\{p\},\\[5pt]
+    \displaystyle -A\frac{t^{r-1}}{(r-1)!}\e^{pt}\stepfun(-t),
+       &\operatorname{Re}\{s\}<\operatorname{Re}\{p\}.
+  \end{cases}
+  \label{eq:laplace-inverse-pole-pair}
+\end{equation}
+式中 $p$ 可以是复数；各项的 ROC 都应包含给定的整体 ROC。\red{重极点产生时间的幂}，左边项则\red{整体多一个负号}。
+
+\begin{example}[先求系数，再按 ROC 选左右边]
+  \label{eg:laplace-inverse-simple-poles}
+  设
+  \[
+    X(s)=\frac{2s+5}{(s+1)(s+2)}
+        =\frac{A}{s+1}+\frac{B}{s+2}.
+  \]
+  乘去相应因子、代入极点：
+  \[
+    A=\left.\frac{2s+5}{s+2}\right|_{s=-1}=3,\qquad
+    B=\left.\frac{2s+5}{s+1}\right|_{s=-2}=-1.
+  \]
+  两种 ROC 给出不同结果：
+  \begin{align*}
+    \operatorname{Re}\{s\}>-1:\quad
+      &x(t)=(3\e^{-t}-\e^{-2t})\stepfun(t),\\
+    -2<\operatorname{Re}\{s\}<-1:\quad
+      &x(t)=-3\e^{-t}\stepfun(-t)-\e^{-2t}\stepfun(t).
+  \end{align*}
+  第二行中，极点 $-1$ 的项取左边，极点 $-2$ 的项取右边。系数仍是 $3,-1$，改变的是每项的时间支撑和左边项的符号。
+\end{example}
+
+\subsection{反演积分与留数法}
+\label{subsec:laplace-inverse-residues}
+
+\cref{eq:laplace-inverse} 已给出反演积分。取\blue{位于 ROC 内}的竖线 $\operatorname{Re}\{s\}=c$，从下向上积分：
+\[
+  x(t)=\frac1{2\pi\iu}
+    \int_{c-\iu\infty}^{c+\iu\infty}X(s)\e^{st}\dd s.
+\]
+积分变量是复数 $s$，$t$ 在积分时视为常数。\keyterm{留数（residue）} $\operatorname*{Res}_{s=p}F(s)$ 指 $F(s)$ 在 $p$ 附近展开时 $1/(s-p)$ 项的系数。逆时针闭合路径内的积分等于 $2\pi\iu$ 乘以各留数之和，因而可把反演积分化为有限项求和。
+
+以下先限于\blue{真有理函数} $X(s)$。对 $t\ne0$，在指数衰减的一侧闭合，大圆弧积分趋于零：
+\begin{itemize}
+  \item $t>0$：$\e^{st}$ 随实部向左减小而衰减，向左闭合，方向为逆时针，取竖线左侧的极点。
+  \item $t<0$：$\e^{st}$ 随实部向右增大而衰减，向右闭合，方向为顺时针，取竖线右侧的极点，并在留数和前加负号。
+\end{itemize}
+于是
+\begin{equation}
+  \boxed{x(t)=
+  \begin{cases}
+    \displaystyle\sum_{\operatorname{Re}\{p_k\}<c}
+       \operatorname*{Res}_{s=p_k}\!\left[X(s)\e^{st}\right],
+       &t>0,\\[6pt]
+    \displaystyle-\sum_{\operatorname{Re}\{p_k\}>c}
+       \operatorname*{Res}_{s=p_k}\!\left[X(s)\e^{st}\right],
+       &t<0.
+  \end{cases}}
+  \label{eq:laplace-inverse-residue-sum}
+\end{equation}
+\red{正时间取左，负时间取右}，这里的左右是相对于 ROC 内的反演竖线；\red{右闭合要补负号}。在跳变点，沿竖线的反演积分按对称极限给出左右极限的平均值，单点取值不改变变换。
+
+若已知信号因果，ROC 在全部极点右侧，可取 $c>\max_k\operatorname{Re}\{p_k\}$，因此
+\[
+  x(t)=\left\{\sum_k
+    \operatorname*{Res}_{s=p_k}\!\left[X(s)\e^{st}\right]\right\}
+    \stepfun(t).
+\]
+对真有理函数，常见的“所有极点留数相加后乘阶跃”对应这一因果情形；带状 ROC 要按\cref{eq:laplace-inverse-residue-sum} 分两侧计算。
+
+\subsection{一阶极点与重极点的留数计算}
+\label{subsec:laplace-inverse-residue-calculation}
+
+若 $p$ 是约去公因子后的一阶极点，
+\begin{equation}
+  \boxed{\operatorname*{Res}_{s=p}\!\left[X(s)\e^{st}\right]
+    =\lim_{s\to p}(s-p)X(s)\e^{st}
+    =A_p\e^{pt}}.
+  \label{eq:laplace-inverse-simple-residue}
+\end{equation}
+若 $X(s)=N(s)/D(s)$ 已约去公因子，且 $D(p)=0$、$D'(p)\ne0$，则
+\[
+  A_p=\frac{N(p)}{D'(p)}.
+\]
+这与\cref{eq:laplace-simple-pole-coefficient} 的系数相同。对\cref{eg:laplace-inverse-simple-poles}，$X(s)\e^{st}$ 的两个留数为 $3\e^{-t}$、$-\e^{-2t}$；因果 ROC 取两者之和。带状 ROC 可取 $c=-3/2$：$t>0$ 只取 $-2$ 处留数，$t<0$ 取 $-1$ 处留数的负值，恰好得到前面的双边结果。
+
+若 $p$ 为 $m$ 重极点，则
+\begin{equation}
+  \boxed{\operatorname*{Res}_{s=p}\!\left[X(s)\e^{st}\right]
+    =\frac1{(m-1)!}
+      \left.
+        \frac{\dd^{m-1}}{\dd s^{m-1}}
+        \left[(s-p)^mX(s)\e^{st}\right]
+      \right|_{s=p}}.
+  \label{eq:laplace-inverse-repeated-residue}
+\end{equation}
+做法是\hl{消去重因子，求导后代入}。求导对象含 $\e^{st}$，漏掉它会丢失时域中的 $t,t^2,\ldots$ 项。把 $(s-p)^mX(s)\e^{st}$ 在 $p$ 处作 Taylor 展开，$(s-p)^{m-1}$ 项的系数就是原式的 $1/(s-p)$ 系数。
+
+\begin{example}[二重极点的留数法]
+  \label{eg:laplace-inverse-repeated-pole}
+  求
+  \[
+    X(s)=\frac{s+3}{(s+1)^2(s+2)},\qquad
+    \operatorname{Re}\{s\}>-1
+  \]
+  的反变换。ROC 位于所有极点右侧，结果为因果信号。
+
+  $s=-2$ 是一阶极点：
+  \[
+    \operatorname*{Res}_{s=-2}[X(s)\e^{st}]
+      =\left.\frac{s+3}{(s+1)^2}\e^{st}\right|_{s=-2}
+      =\e^{-2t}.
+  \]
+  $s=-1$ 是二重极点，先乘 $(s+1)^2$，再求一次导数：
+  \begin{align*}
+    \operatorname*{Res}_{s=-1}[X(s)\e^{st}]
+      &=\left.\frac{\dd}{\dd s}
+          \left[\frac{s+3}{s+2}\e^{st}\right]\right|_{s=-1}\\
+      &=\left.\left[-\frac1{(s+2)^2}
+          +t\frac{s+3}{s+2}\right]\e^{st}\right|_{s=-1}\\
+      &=(2t-1)\e^{-t}.
+  \end{align*}
+  相加并写明支撑：
+  \[
+    \boxed{x(t)=\left[\e^{-2t}+(2t-1)\e^{-t}\right]\stepfun(t)}.
+  \]
+  用部分分式核对：
+  \[
+    X(s)=-\frac1{s+1}+\frac2{(s+1)^2}+\frac1{s+2}.
+  \]
+  三项分别产生 $-\e^{-t}$、$2t\e^{-t}$、$\e^{-2t}$，与留数法一致。按初值定理，$\lim_{s\to+\infty}sX(s)=0$，也与 $x(0^+)=1-1=0$ 相符。
+\end{example}
+
+\subsection{延时因子与非真有理函数的处理}
+\label{subsec:laplace-inverse-special-forms}
+
+若 $X(s)=\e^{-sT}F(s)$，先求 $f(t)=\LT^{-1}\{F(s)\}$，再用\cref{eq:laplace-time-shift} 整体延时。$T>0$ 时，例如
+\[
+  \frac{\e^{-2s}}{s+1},\quad\operatorname{Re}\{s\}>-1
+  \quad\Longrightarrow\quad
+  x(t)=\e^{-(t-2)}\stepfun(t-2).
+\]
+指数与阶跃中的时间都要替换，\red{起点随延时一起移动}。
+
+若分子次数不低于分母，\hl{先做除法，再反变换}。写成多项式加真有理函数；多项式部分在广义函数意义下按 $\impulse^{(r)}(t)\laplacepair s^r$ 处理，有限极点的留数只给出真有理部分。例如
+\[
+  X(s)=\frac{s+2}{s+1}=1+\frac1{s+1},
+  \qquad \operatorname{Re}\{s\}>-1,
+\]
+所以
+\[
+  x(t)=\impulse(t)+\e^{-t}\stepfun(t).
+\]
+只计算 $s=-1$ 的留数会漏掉 $t=0$ 处的 $\impulse(t)$。
 
 \section{用拉氏变换解微分方程}
 \label{sec:laplace-solve-differential-equation}
