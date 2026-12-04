@@ -18,11 +18,11 @@
 
 \begin{definition}[离散时间信号]
   \label{def:discrete-time-signal}
-  \keyterm{离散时间信号（discrete-time signal）}的自变量只取离散值，默认取整数，记
+  \keyterm{离散时间信号（discrete-time signal）}的自变量只取离散值，默认取\red{整数}，记
   \[
     x[n],\quad n\in\Z.
   \]
-  也叫\keyterm{序列（sequence）}。方括号提醒我们：$n$ 是离散下标。
+  也叫\keyterm{序列（sequence）}。\blue{方括号}提醒我们：$n$ 是离散下标。
 \end{definition}
 
 “连续时间”指\red{自变量连续}，不是函数连续。阶跃在跳变点断开，仍是连续时间信号。
@@ -162,7 +162,7 @@ $T$ 是周期，$2T,3T,\ldots$ 也是。常数信号比较特殊：任意正数�
   \[
     T_0=\frac{2\pi}{|\omega_0|}.
   \]
-  离散时间复指数 $\e^{\iu\omega_0n}$ 只有在 $\omega_0/(2\pi)$ 为有理数时才是周期序列。原因是\red{离散周期必须是整数}，$N=2\pi m/\omega_0$ 必须取到整数。
+  离散时间复指数 $\e^{\iu\omega_0n}$ 只有在 $\omega_0/(2\pi)$ 为有理数时才是周期序列。原因是\red{离散周期必须是整数}，即 $N=2\pi m/\omega_0$ 必须取到整数。
 \end{example}
 
 两个连续周期信号相加不一定周期，要求\blue{周期之比为有理数}，才能找到公共周期。离散周期都是整数，有限个相加仍然周期，周期取公倍数。
@@ -187,7 +187,7 @@ $T$ 是周期，$2T,3T,\ldots$ 也是。常数信号比较特殊：任意正数�
   的信号叫\keyterm{奇信号（odd signal）}。离散形式为 $x[-n]=-x[n]$。奇信号在原点的值只能是零。
 \end{definition}
 
-偶信号关于纵轴对称，奇信号关于原点反对称。这里只翻转时间，\red{信号值不取共轭}，复信号也一样。
+偶信号关于纵轴对称，奇信号关于原点中心对称。
 
 \begin{theorem}[奇偶分解]
   任何信号都能\red{唯一拆成一个偶分量加一个奇分量}：
@@ -208,7 +208,7 @@ $T$ 是周期，$2T,3T,\ldots$ 也是。常数信号比较特殊：任意正数�
     \qquad
     x_{\mathrm o}(t)=t.
   \]
-  相加即还原原信号。偶分量关于纵轴对称，奇分量关于原点反对称，可直接验算。
+  相加即还原原信号。偶分量关于纵轴对称，奇分量关于原点中心对称，可直接验算。
 \end{example}
 
 \cref{fig:even-odd-decomposition}画出了这两部分。
@@ -220,7 +220,7 @@ $T$ 是周期，$2T,3T,\ldots$ 也是。常数信号比较特殊：任意正数�
   \label{fig:even-odd-decomposition}
 \end{figure}
 
-注意，奇偶性\red{相对原点}判断。图像关于 $t=t_0$ 对称，不等于偶信号；先确认对称中心是否为原点。
+注意，奇偶性\red{相对原点}判断。图像关于 $t=t_0$ 对称，不能推出偶信号；先确认对称中心是否为原点。
 
 \subsection{能量信号与功率信号}
 
@@ -293,7 +293,7 @@ $T$ 是周期，$2T,3T,\ldots$ 也是。常数信号比较特殊：任意正数�
   与初相位无关。信号一直持续，总能量发散，所以\red{是功率信号}。
 \end{example}
 
-能量信号与功率信号\red{不是一对互补分类}。$x(t)=t$ 的能量和平均功率都发散，两者都不属于。“不是能量信号”不代表它是功率信号，应回到定义计算。
+能量信号与功率信号\red{不是一对互补分类}。$x(t)=t$ 的能量和平均功率都发散，两者都不属于。因此“不是能量信号”不代表它是功率信号，应回到定义计算。
 
 \section{基本信号与信号分解}
 \label{sec:elementary-signals}
@@ -324,7 +324,7 @@ $\stepfun(t-t_0)$ 在 $t=t_0$ 跳变，之前为零、之后为一，用于表�
   \qquad t_1<t_2,
   \label{eq:rectangular-pulse-with-steps}
 \end{equation}
-在 $(t_1,t_2)$ 内等于 $A$，外面为零。\blue{端点的值由阶跃的零点约定决定}。
+在 $(t_1,t_2)$ 内等于 $A$，其余为零。\blue{端点的值由阶跃的零点约定决定}。
 
 \begin{example}[用阶跃信号表示有限时宽脉冲]
   从 $t=-2$ 开始、到 $t=3$ 结束、幅值为 $4$ 的脉冲写成
@@ -350,11 +350,11 @@ $\stepfun(t-t_0)$ 在 $t=t_0$ 跳变，之前为零、之后为一，用于表�
 
 移位冲激 $\impulse(t-t_0)$ 集中在 $t=t_0$。$x(t)$ 在 $t_0$ 附近连续时，
 \begin{equation}
-  \int_{-\infty}^{\infty}
-    x(t)\impulse(t-t_0)\dd t=x(t_0).
+  \boxed{\int_{-\infty}^{\infty}
+    x(t)\impulse(t-t_0)\dd t=x(t_0)}.
   \label{eq:ct-impulse-sifting}
 \end{equation}
-冲激只取出 $x(t_0)$，其余位置不参与积分。
+冲激只取出 $x(t_0)$，其余位置不参与积分。这是一个很重要的性质！
 
 绘制冲激时，\red{箭头高度不是函数值}，旁边的数字表示面积（权重）。
 
@@ -364,14 +364,16 @@ $\stepfun(t-t_0)$ 在 $t=t_0$ 跳变，之前为零、之后为一，用于表�
     \impulse(-t)&=\impulse(t),
     \label{eq:impulse-even}\\
     \impulse(at)&=\frac{1}{|a|}\impulse(t),
-    \label{eq:impulse-scaling}\\
-    x(t)\impulse(t-t_0)&=x(t_0)\impulse(t-t_0).
-    \label{eq:impulse-multiplication}
+    \label{eq:impulse-scaling}
   \end{align}
+  \begin{equation}
+    \boxed{x(t)\impulse(t-t_0)=x(t_0)\impulse(t-t_0)}.
+    \label{eq:impulse-multiplication}
+  \end{equation}
   因此
   \begin{equation}
-    \impulse(at-b)
-    =\frac{1}{|a|}\impulse\!\left(t-\frac{b}{a}\right).
+    \boxed{\impulse(at-b)
+    =\frac{1}{|a|}\impulse\!\left(t-\frac{b}{a}\right)}.
     \label{eq:shifted-scaled-impulse}
   \end{equation}
 \end{definition}
@@ -403,7 +405,7 @@ $\stepfun(t-t_0)$ 在 $t=t_0$ 跳变，之前为零、之后为一，用于表�
   \stepfun(t)&=\int_{-\infty}^{t}\impulse(\tau)\dd\tau.
   \label{eq:impulse-integral-step}
 \end{align}
-第一式在广义函数意义下成立。普通函数在一个瞬间完成跳变，导数无法描述，冲激恰好记录这次跳变的位置和大小。
+第一式在广义函数意义下成立。普通函数在一个瞬间完成跳变，导数无法描述，冲激却恰好能记录这次跳变的位置和大小。
 
 更一般地，信号在 $t=t_k$ 跳了 $A_k$，广义导数里就多一项 $A_k\impulse(t-t_k)$。\red{向上跳对应正冲激，向下跳对应负冲激}。
 
@@ -457,14 +459,14 @@ $\delta[n]$ 是\red{普通序列}，$n=0$ 时就是 $1$。应与 $\delta(t)$ 区
   \label{eq:dt-impulse-sifting}
 \end{equation}
 
-阶跃与冲激通过差分、求和联系：
+阶跃与冲激通过\red{差分、求和}联系：
 \begin{align}
   \impulse[n]&=\stepfun[n]-\stepfun[n-1],
   \label{eq:dt-step-difference-impulse}\\
   \stepfun[n]&=\sum_{k=-\infty}^{n}\impulse[k].
   \label{eq:dt-impulse-sum-step}
 \end{align}
-连续时间用微分寻找跳变；离散时间没有两点之间的值，\red{对应操作改为差分}。
+连续时间用微分寻找跳变；离散时间没有两点之间的值，\blue{对应操作改为差分}。
 
 \begin{example}[离散矩形脉冲]
   从 $n=0$ 开始、长度为 $N$ 的矩形脉冲：
@@ -501,10 +503,10 @@ $\delta[n]$ 是\red{普通序列}，$n=0$ 时就是 $1$。应与 $\delta(t)$ 区
   \[
     x[n]=2\impulse[n]-\impulse[n-1]+3\impulse[n-2].
   \]
-  每个移位冲激对应一个下标，\red{前面的系数即该处的信号值}。
+  每个移位冲激对应一个下标，前面的系数即该处的信号值。
 \end{example}
 
-这一步是卷积的起点：一般信号拆成移位冲激的加权和，LTI 系统只要知道单位冲激响应，就能靠线性和时不变性求出任意输入的响应。后文的\red{冲激响应与卷积}由此得到。
+这一步是卷积的起点：一般信号拆成移位冲激的加权和，LTI 系统只要知道单位冲激响应，就能靠线性和时不变性求出任意输入的响应，后文的\red{冲激响应与卷积}由此得到。
 
 \subsection{抽样函数}
 \label{subsec:sampling-function}
@@ -529,7 +531,7 @@ $\delta[n]$ 是\red{普通序列}，$n=0$ 时就是 $1$。应与 $\delta(t)$ 区
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.88\textwidth]{02-signals/sampling-functions.pdf}
-  \caption{非归一化抽样函数 $\Sa(t)$ 与归一化抽样函数 $\sinc(t)$。黑点标出非零零点，两种定义横轴差一个 $\pi$。}
+  \caption{非归一化抽样函数 $\Sa(t)$ 与归一化抽样函数 $\sinc(t)$。黑点标出零点，两种定义横轴差 $\pi$ 倍。}
   \label{fig:sampling-functions}
 \end{figure}
 
@@ -544,7 +546,7 @@ $\delta[n]$ 是\red{普通序列}，$n=0$ 时就是 $1$。应与 $\delta(t)$ 区
   \sinc(t)=\Sa(\pi t).
   \label{eq:normalized-sinc}
 \end{equation}
-$\sinc(t)$ 的零点是整数，$\Sa(t)$ 的零点是 $k\pi$。看到 sinc，\blue{先确认定义中是否包含 $\pi$}。
+$\sinc(t)$ 的零点是整数，$\Sa(t)$ 的零点是 $k\pi$。
 
 \noindent\textbf{常用性质}
 \begin{align}

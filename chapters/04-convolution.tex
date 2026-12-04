@@ -13,7 +13,7 @@
 离散时间选单位脉冲 $\impulse[n]$ 作基本输入。任意序列都能写成加权、移位的单位脉冲之和。知道 $\impulse[n]\longrightarrow h[n]$，再由线性和时不变逐项叠加，就能得到总响应。
 
 \begin{remark}[LTI 不保证因果或稳定]
-  LTI 只说明线性且时不变。超前系统 $y(t)=x(t+1)$ 是 LTI，却非因果。因果性和稳定性仍要单独检查。
+  LTI 只说明线性且时不变。超前系统 $y(t)=x(t+1)$ 是 LTI，却非因果。可见因果性和稳定性仍要单独检查。
 \end{remark}
 
 \section{单位脉冲响应}
@@ -48,7 +48,7 @@
 \end{example}
 
 \begin{pitfall}[把平移方向写反]
-  $\impulse[n-n_0]$ 是向右延迟 $n_0$，响应应为 $h[n-n_0]$。写成 $h[n+n_0]$ 就把延迟变成了超前。\blue{用脉冲位置核对符号}：正的 $n_0$ 应把位置从 $0$ 移到 $n_0$。
+  $\impulse[n-n_0]$ 是向右延迟 $n_0$，响应应为 $h[n-n_0]$ 而非 $h[n+n_0]$。\blue{用脉冲位置核对符号}：正的 $n_0$ 应把位置从 $0$ 移到 $n_0$。
 \end{pitfall}
 
 \section{由基本响应组合有限输入的响应}
@@ -63,7 +63,7 @@
   y[n]=a_1h[n-n_1]+\cdots+a_mh[n-n_m].
   \label{eq:finite-lti-response-superposition}
 \end{equation}
-这里只用\hl{分解、移位、缩放、叠加}四步，还没有套卷积公式。
+这里只用了\hl{分解、移位、缩放、叠加}四步。
 
 \begin{intuition}
   把 $h[n]$ 看成响应模板。输入在 $n_j$ 处有幅度 $a_j$，就复制一份向右移 $n_j$、再乘 $a_j$ 的模板；所有模板按同一输出下标对齐相加，就是最终响应。
@@ -306,7 +306,7 @@
 \section{连续时间单位冲激的基本性质}
 \label{sec:continuous-impulse-properties}
 
-单位冲激由积分作用刻画，\red{峰值高度没有普通函数意义}。以下性质\blue{都按广义函数理解}。
+单位冲激由积分作用刻画，峰值高度没有普通函数意义。以下性质\blue{都按广义函数理解}。
 
 \subsection{单位面积与抽样性质}
 
@@ -317,7 +317,7 @@
 \end{equation}
 只要积分区间内部包含 $0$，冲激积分就是 $1$；按相反方向跨过 $0$，积分为 $-1$；区间不含 $0$，积分为 $0$。
 
-若 $x(t)$ 在 $t_0$ 附近连续，冲激会取出该处的值：
+若 $x(t)$ 在 $t_0$ 附近连续，冲激会\red{取出该处的值}：
 \begin{equation}
   \boxed{
     \int_{-\infty}^{\infty}x(t)\impulse(t-t_0)\dd t=x(t_0)
@@ -339,10 +339,10 @@
 \[
   x(t_0)\varphi(t_0),
 \]
-所以它们对所有测试函数作用相同。计算时\red{只保留冲激位置处的函数值}，不能把 $\impulse(t-t_0)$ 当普通函数逐点约掉。
+所以它们对所有测试函数作用相同。
 
 \begin{pitfall}[把单位冲激当成普通函数]
-  “$\impulse(0)=\infty$，所以代入计算”不能定义冲激，也不能做可靠的代数运算。检查时回到单位面积与抽样性质：\red{冲激只在积分中集中权重}，结论由它对测试函数的作用决定。
+  “$\impulse(0)=\infty$”不能定义冲激，也不能做可靠的代数运算。检查时回到单位面积与抽样性质：\red{冲激只在积分中集中权重}，结论由它对测试函数的作用决定。
 \end{pitfall}
 
 \subsection{尺度变换与复合函数中的冲激}
@@ -357,8 +357,8 @@
 \end{equation}
 绝对值不能省略。$a<0$ 时，变量代换把积分上下限反向，刚好抵消微分中的负号；压缩或翻转冲激后都必须保持单位面积。更一般地，
 \begin{equation}
-  \impulse(at+b)
-  =\frac{1}{|a|}\impulse\!\left(t+\frac{b}{a}\right).
+  \boxed{\impulse(at+b)
+  =\frac{1}{|a|}\impulse\!\left(t+\frac{b}{a}\right)}.
   \label{eq:impulse-affine-scaling}
 \end{equation}
 判定时\hl{先求冲激位置}，\hl{再除以尺度绝对值}。
@@ -371,10 +371,8 @@
 \]
 且零点组成有限或可数集合，则
 \begin{equation}
-  \boxed{
     \impulse\bigl(f(t)\bigr)
-    =\sum_{i}\frac{1}{|f'(t_i)|}\impulse(t-t_i)
-  }.
+    =\sum_{i}\frac{1}{|f'(t_i)|}\impulse(t-t_i).
   \label{eq:impulse-composite-function}
 \end{equation}
 每个零点附近用 $f(t)\approx f'(t_i)(t-t_i)$ 线性化，再套\cref{eq:continuous-impulse-scaling}。口诀是\hl{找全零点、代入导数、取绝对值}。

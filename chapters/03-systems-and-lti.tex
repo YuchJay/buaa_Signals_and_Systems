@@ -13,7 +13,7 @@
   x[n]\longrightarrow\boxed{\text{系统}}\longrightarrow y[n].
   \label{eq:system-flow}
 \end{equation}
-讨论性质时，看的是\red{框中的固定规则}，不是某组特定的输入输出波形。下文说“$x$ 产生 $y$”，均指同一个系统。
+下文说“$x$ 产生 $y$”，均指同一个系统。
 
 \begin{pitfall}[拿一组输入输出当证据]
   某个输入恰好得到成比例的输出，不能说明线性；某个输入平移后输出也平移，也不能说明时不变。定义要求\blue{对任意允许的输入}都成立。
@@ -48,7 +48,7 @@
 
 \noindent\textbf{快速判据}
 \begin{enumerate}
-  \item \red{每一项都有输入}，没有与 $x$ 无关的常数项；
+  \item \red{每一项都包含输入}，没有与 $x$ 无关的常数项；
   \item \red{每个输入都是一次}，没有平方、乘积、绝对值、指数这类运算。
 \end{enumerate}
 \hl{先代零输入}：线性系统必须给出零输出：
@@ -109,7 +109,7 @@
 
 \noindent\textbf{快速判据}
 \begin{enumerate}
-  \item \red{$t$ 只在输入括号里}，公式中没有裸露的 $t$；
+  \item \red{$t$ 只在输入的括号里}，公式中没有裸露的 $t$；
   \item \red{括号里的 $t$ 只能是 $t$}，不能换成 $2t$、$-t$、$t^2$。
 \end{enumerate}
 含积分、求和的系统，\blue{仍应按定义验证}。
@@ -136,7 +136,7 @@
   \[
     t x(t-t_0),
   \]
-  但 $y(t-t_0)=(t-t_0)x(t-t_0)$，一般不相等，所以时变。
+  但 $y(t-t_0)=(t-t_0)x(t-t_0)$，不相等，所以时变。
 
   $y(t)=x(2t)$：两条路径分别为
   \[
@@ -144,7 +144,7 @@
     \qquad
     x(2t-2t_0),
   \]
-  一般也不相等，时变。
+  也不相等，时变。
 \end{example}
 
 取具体输入更直观。对 $y(t)=t x(t)$，令 $x(t)=\stepfun(t)$，延迟 $1$ 后：
@@ -233,12 +233,12 @@ $x$ 和 $y$ 括号里的自变量\red{完全一样}。连续时间只能出现 $
   \end{equation}
 \end{definition}
 
-\red{能从一般的 $y$ 唯一解出 $x$，就可逆；两个不同输入产生同一输出，就不可逆}。后者通常是举反例的常用方法。
+\red{能从一般的 $y$ 唯一解出 $x$，就可逆；存在两个不同输入产生同一输出，就不可逆}。后者通常是举反例的常用方法。
 
 \begin{example}[延迟、平方、累加]
   $y(t)=x(t-1)$：$x(t)=y(t+1)$，可逆。
 
-  $y(t)=x^2(t)$：$x(t)$ 与 $-x(t)$ 给出同一输出，符号信息丢失，不可逆。若\blue{事先限定输入非负}，又可用 $\sqrt{y}$ 恢复——\red{可逆性依赖允许的信号集合}。
+  $y(t)=x^2(t)$：$x(t)$ 与 $-x(t)$ 给出同一输出，符号信息丢失，不可逆。若\blue{事先限定输入非负}，又可用 $\sqrt{y}$ 恢复，可逆——\red{可逆性依赖允许的信号集合}。
 
   $y[n]=\sum_{k=-\infty}^{n}x[k]$：相邻输出相减得 $x[n]=y[n]-y[n-1]$，可逆。\hl{把恢复公式代回原关系}，可直接验证。
 \end{example}
@@ -252,7 +252,7 @@ $x$ 和 $y$ 括号里的自变量\red{完全一样}。连续时间只能出现 $
 
 \begin{definition}[BIBO 稳定系统]
   \label{def:bibo-stable-system}
-  若\red{每一个有界输入}都产生有界输出，则称该系统为\keyterm{有界输入有界输出稳定系统（bounded-input bounded-output stable system）}，简称 BIBO 稳定。连续时间的判据：
+  若\red{每一个有界输入}都产生\red{有界输出}，则称该系统为\keyterm{有界输入有界输出稳定系统（bounded-input bounded-output stable system）}，简称 BIBO 稳定。连续时间的判据：
   \[
     |x(t)|\le M_x<\infty,\ \forall t
     \quad\Longrightarrow\quad
@@ -263,7 +263,7 @@ $x$ 和 $y$ 括号里的自变量\red{完全一样}。连续时间只能出现 $
 
 “有界”指存在 $M$，对所有时刻均有 $|x(t)|<M$。
 
-\red{证明稳定要一般，否定稳定用反例}：\hl{从任意界推统一上界}，或者找一个有界输入使输出无界。
+\red{证明稳定要一般，证不稳定用反例}：\hl{从任意界推统一上界}，或者\hl{找一个有界输入使输出无界}。
 
 \begin{example}[逐点非线性仍然稳定]
   $y(t)=\e^{x(t)}$：$|x(t)|\le M_x$ 时
@@ -293,7 +293,7 @@ $x$ 和 $y$ 括号里的自变量\red{完全一样}。连续时间只能出现 $
   \[
     |x[n]-x[n-1]|\le |x[n]|+|x[n-1]|\le2M_x
   \]
-  稳定。系统名称不能决定稳定性，应看它是否会把有界输入\red{累积或放大成无界输出}。
+  稳定。
 \end{example}
 
 \begin{example}[同一个系统，多项性质分别判断]
