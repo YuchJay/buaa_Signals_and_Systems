@@ -28,7 +28,7 @@
   \boxed{x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}X(\iu\omega)\e^{\iu\omega t}\dd\omega}.
   \label{eq:ctft-inverse}
 \end{equation}
-记号 $x(t)\xleftrightarrow{\ \mathcal F\ }X(\iu\omega)$ 表示一对正、逆变换，也可写成 $\mathcal F[x(t)]=X(\iu\omega)$、$\mathcal F^{-1}[X(\iu\omega)]=x(t)$。$x(t)$ 是时域（time domain），$X(\iu\omega)$ 是\keyterm{频域（frequency domain）}。写 $X(\iu\omega)$ 时，\red{自变量仍是实频率} $\omega$；$\iu$ 只是记号，可以当占位符。$\omega$ 的单位是 $\mathrm{rad/s}$，与频率 $f$ 的关系是 $\omega=2\pi f$。
+记号 $x(t)\xleftrightarrow{\ \mathcal F\ }X(\iu\omega)$ 表示一对正、逆变换，也可写成 $\mathcal F[x(t)]=X(\iu\omega)$、$\mathcal F^{-1}[X(\iu\omega)]=x(t)$。$x(t)$ 是\keyterm{时域（time domain）}，$X(\iu\omega)$ 是\keyterm{频域（frequency domain）}。写 $X(\iu\omega)$ 时，\red{自变量仍是实频率 $\omega$}；$\iu$ 只是记号，可以当占位符。$\omega$ 的单位是 $\mathrm{rad/s}$，与频率 $f$ 的关系是 $\omega=2\pi f$。
 
 无限时宽信号按同一极限理解。$\int |x(t)|\dd t<\infty$ 是傅里叶积分收敛的\blue{充分条件}。再要求每个有限区间内只有有限个极值和有限个有限跳跃，逆变换就在连续点还原 $x(t)$，在跳跃点还原左右平均。\blue{绝对可积不是必要条件}：sinc 用振荡积分或均方意义，常数、正弦和阶跃用广义函数意义。
 
@@ -46,7 +46,7 @@
     X(\iu\omega)=|X(\iu\omega)|\e^{\iu\theta(\omega)}.
     \label{eq:ctft-polar-spectrum}
   \end{equation}
-  随 $\omega$ 变化的 $|X(\iu\omega)|$ 称为\keyterm{幅度谱（magnitude spectrum）}，$\theta(\omega)=\arg X(\iu\omega)$ 称为\keyterm{相位谱（phase spectrum）}。\red{幅度与相位共同确定频谱}。
+  随 $\omega$ 变化的 $|X(\iu\omega)|$ 称为\keyterm{幅度谱（magnitude spectrum）}，$\theta(\omega)=\arg X(\iu\omega)$ 称为\keyterm{相位谱（phase spectrum）}（注：$\arg$ 代表复数的辐角）。\red{幅度与相位共同确定频谱}。
 \end{definition}
 
 若 $X=X_{\mathrm R}+\iu X_{\mathrm I}$，则
@@ -54,11 +54,11 @@
   |X|=\sqrt{X_{\mathrm R}^2+X_{\mathrm I}^2},\qquad
   \theta=\operatorname{atan2}(X_{\mathrm I},X_{\mathrm R}).
 \]
-求相位先看实部、虚部的象限；$\arctan(X_{\mathrm I}/X_{\mathrm R})$ 只在第一、四象限直接可用。相位相差 $2\pi$ 的整数倍表示同一个复数；主值通常取 $(-\pi,\pi]$，也可按连续变化取展开相位。
+求相位\hl{先看实部、虚部的象限}；$\arctan(X_{\mathrm I}/X_{\mathrm R})$ 只在第一、四象限直接可用。\blue{相位相差 $2\pi$ 的整数倍表示同一个复数}；主值通常取 $(-\pi,\pi]$，也可按连续变化取展开相位。
 
 \red{幅度谱恒为非负}。实值频谱的负瓣在幅度图上翻到横轴上方，符号交给相位 $\pi$；$X=0$ 处相位没有定义。所以画有正、负瓣的实频谱时，纵轴写 $X(\iu\omega)$；标成 $|X(\iu\omega)|$ 就必须把负瓣翻上去。
 
-\blue{含冲激的频谱按谱线表示}。若某条谱线为 $C\impulse(\omega-\omega_0)$，箭头旁的 $C$ 表示冲激权重；讨论这条谱线的幅度和相位时，分别指 $|C|$ 与 $\arg C$，不把冲激当作有限高度的普通函数。
+\blue{含冲激的频谱按谱线表示}。若某条谱线为 $C\impulse(\omega-\omega_0)$，箭头旁的 $C$ 表示冲激权重；讨论这条谱线的幅度和相位时，分别指 $|C|$ 与 $\arg C$。
 
 \section{典型信号的傅里叶变换}
 \label{sec:ctft-basic-pairs}
@@ -99,7 +99,7 @@
   \quad\Longrightarrow\quad \omega_{\mathrm{3dB}}=a,
   \qquad f_{\mathrm{3dB}}=\frac{a}{2\pi}.
 \]
-这里 $20\log_{10}(1/\sqrt2)\approx-3.01\,\mathrm{dB}$，对应幅度平方减半。若取\red{幅度减半}作宽度指标，则 $|\omega|=\sqrt3a$，约 $-6.02\,\mathrm{dB}$。\blue{两个标准先选定一个}，别混着用。
+这里 $20\log_{10}(1/\sqrt2)\approx-3.01\,\mathrm{dB}$，对应幅度平方减半。若取\red{幅度减半}作宽度指标，则 $|\omega|=\sqrt3a$，约 $-6.02\,\mathrm{dB}$。\blue{两个标准先选定一个}，不要混着用。
 
 \begin{figure}[htbp]
   \centering
@@ -118,7 +118,7 @@
 \[
   X(\iu\omega)=\int_{-\infty}^{\infty}\impulse(t)\e^{-\iu\omega t}\dd t=1.
 \]
-因此它的\red{幅度谱处处为一}，相位处处为零。冲激在时域集中于一个时刻，但其频谱\red{覆盖全部频率}，见\cref{fig:ctft-impulse-constant} 上行。
+因此它的\red{幅度谱处处为一}，\red{相位谱处处为零}。冲激在时域集中于一个时刻，但其频谱覆盖全部频率，见\cref{fig:ctft-impulse-constant} 上行。
 
 \subsection{直流常数}
 
@@ -126,7 +126,7 @@
   \boxed{1\fourierpair2\pi\impulse(\omega)}.
   \label{eq:ctft-constant-pair}
 \end{equation}
-\blue{用逆变换即可核对系数}：
+用逆变换即可核对系数：
 \[
   \frac{1}{2\pi}\int_{-\infty}^{\infty}2\pi\impulse(\omega)
             \e^{\iu\omega t}\dd\omega=1.
@@ -216,7 +216,7 @@ $\int_{-\infty}^{\infty}\sin(bt)/(\pi t)\dd t=\operatorname{sgn}(b)$。分别判
       =\frac{\e^{\iu\omega_c t}-\e^{-\iu\omega_c t}}{2\pi\iu t}
       =\frac{\sin(\omega_c t)}{\pi t}.
 \]
-由此可读出\red{频谱支撑边界}为 $\pm\omega_c$；在边界处，对称极限给出 $1/2$。矩形频谱的\blue{有限个端点取值不影响逆变换}。
+由此可读出频谱支撑边界为 $\pm\omega_c$；在边界处，对称极限给出 $1/2$。矩形频谱的\blue{有限个端点取值不影响逆变换}。
 
 时域的 $t=0$ 是\keyterm{可去奇点}，\red{中心值应按极限计算}为 $\omega_c/\pi$，其他零点为 $t=k\pi/\omega_c$。时域有无限延伸的旁瓣，频域却严格限于有限区间，见\cref{fig:ctft-sinc-spectrum}。
 \begin{figure}[htbp]
@@ -547,7 +547,7 @@ $x_2(t)\fourierpair X_2(\iu\omega)$。两信号逐点相乘时，
 这是\keyterm{相乘性质（multiplication property）}。右端是两个频谱关于频率变量的卷积，也可简写成
 $[X_1\conv X_2](\iu\omega)/(2\pi)$。
 时域中用一个信号逐点改变另一个信号的幅度，是\keyterm{调制（modulation）}的基本操作，因此该式也称调制性质。
-\red{时域相乘对应频域卷积}，并且\red{卷积结果还须乘上系数} $1/(2\pi)$。
+\red{时域相乘对应频域卷积}，并且\red{卷积结果还须乘上系数 $1/(2\pi)$}。
 这里 $\nu$ 是积分变量，$\omega$ 是观察频率；它们都属于频域。
 
 证明可从右端作逆变换。记
@@ -741,11 +741,11 @@ $\pi[\impulse(\omega-\omega_0)+\impulse(\omega+\omega_0)]$。
   \iu\frac{\dd X(\iu\omega)}{\dd\omega}}.
   \label{eq:ctft-frequency-differentiation}
 \end{equation}
-\red{乘时间对应频域求导}。记法：\hl{时域乘时间，频域求导}，最后补 $\iu$。由 $\e^{-at}\stepfun(t)\fourierpair1/(a+\iu\omega)$（$a>0$），立刻得到
+\red{乘时间对应频域求导}。记法：\hl{时域乘时间，频域求导后补} $\iu$。由 $\e^{-at}\stepfun(t)\fourierpair1/(a+\iu\omega)$（$a>0$），立刻得到
 \begin{equation}
-  t\e^{-at}\stepfun(t)
+  \boxed{t\e^{-at}\stepfun(t)
   \fourierpair
-  \frac{1}{(a+\iu\omega)^2}.
+  \frac{1}{(a+\iu\omega)^2}}.
   \label{eq:ctft-ramp-exponential-pair}
 \end{equation}
 继续求导可推广为 $t^n\e^{-at}\stepfun(t)\fourierpair n!/(a+\iu\omega)^{n+1}$。

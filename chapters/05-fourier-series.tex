@@ -60,7 +60,7 @@ $B_0$ 是\red{一个周期内的平均值}，$B_n,C_n$ 分别记录余弦、正�
   =\frac{x(t_0^-)+x(t_0^+)}{2}.
   \label{eq:fourier-jump-convergence}
 \end{equation}
-所以跳变处出现 \keyterm{Gibbs 现象}不是算错了。部分和在跳变附近来回振荡，\red{振荡宽度随项数增加而缩小}，\red{过冲幅度不会完全消失}。做题时记住：\blue{连续点取函数值，跳变点取左右平均}。
+跳变处总会出现 \keyterm{Gibbs 现象}。部分和在跳变附近来回振荡，振荡宽度随项数增加而缩小，\red{过冲幅度不会完全消失}。做题时记住：\blue{连续点取函数值，跳变点取左右平均}。
 
 \begin{example}[对称矩形波的傅里叶级数]
   设 $x(t)$ 以 $T$ 为周期，每个周期中心附近为
@@ -117,8 +117,8 @@ $B_0$ 是\red{一个周期内的平均值}，$B_n,C_n$ 分别记录余弦、正�
     x(t)=\sum_{k=-\infty}^{\infty}A_k\e^{\iu k\omega_0t}
   },
   \qquad
-  A_k=\frac{1}{T_0}\int_{t_0}^{t_0+T_0}
-  x(t)\e^{-\iu k\omega_0t}\dd t.
+  \boxed{A_k=\frac{1}{T_0}\int_{t_0}^{t_0+T_0}
+  x(t)\e^{-\iu k\omega_0t}\dd t}.
   \label{eq:complex-fourier-series}
 \end{equation}
 好处是\red{正、负频率统一在一个整数下标里}，推导时不用把两套频率分开写。系数本身是复数：\red{模表示该谐波的强度}，\red{辐角给出相位}。
@@ -216,10 +216,10 @@ $k=0$ 要\hl{单独积分}，$A_0=2T_1/T$。这里 $A_{-k}=A_k$，\hl{把正负�
 \subsection{相乘与周期卷积}
 \label{subsec:fs-product-periodic-convolution}
 
-两个同周期信号相乘。设 $x$ 中频率 $\ell\omega_0$ 的系数为 $A_\ell$，$y$ 中频率 $(k-\ell)\omega_0$ 的系数为 $D_{k-\ell}$，乘积中频率 $k\omega_0$ 的系数为 $C_k$，则
+两个同周期信号相乘。设 $x$ 中频率 $\ell\omega_0$ 的系数为 $A_\ell$，$y$ 中频率 $(k-\ell)\omega_0$ 的系数为 $B_{k-\ell}$，乘积中频率 $k\omega_0$ 的系数为 $C_k$，则
 \begin{equation}
-  x(t)y(t)\quad\longleftrightarrow\quad
-  C_k=\sum_{\ell=-\infty}^{\infty}A_\ell D_{k-\ell}.
+  \boxed{x(t)y(t)\quad\longleftrightarrow\quad
+  C_k=\sum_{\ell=-\infty}^{\infty}A_\ell B_{k-\ell}}.
   \label{eq:ctfs-product}
 \end{equation}
 这是\red{系数序列的普通离散卷积}。所有 $\ell+r=k$ 的项都落到第 $k$ 条谱线上，逐项收起来就是上式。一个周期内平方可积时，可由有限部分和取均方极限得到；对每个固定 $k$，Cauchy--Schwarz 不等式保证右边绝对收敛。
@@ -240,10 +240,10 @@ $k=0$ 要\hl{单独积分}，$A_0=2T_1/T$。这里 $A_{-k}=A_k$，\hl{把正负�
 \]
 于是
 \begin{equation}
-  z(t)=\sum_k T_0A_kD_k\e^{\iu k\omega_0t}.
+  z(t)=\sum_k T_0A_kB_k\e^{\iu k\omega_0t}.
   \label{eq:ctfs-periodic-convolution-coefficients}
 \end{equation}
-\red{周期卷积对应系数逐项相乘}，前面带周期因子 $T_0$。本章的周期卷积没有先除以周期；若改用 $T_0^{-1}\int_{T_0}$，系数才是 $A_kD_k$。取 $x=y=1$，积分得 $T_0$，正好用来自查这个因子。
+\red{周期卷积对应系数逐项相乘}，\red{前面带周期因子 $T_0$}。本章的周期卷积没有先除以周期；若改用 $T_0^{-1}\int_{T_0}$，系数才是 $A_kB_k$。取 $x=y=1$，积分得 $T_0$，正好用来检查这个因子。
 
 \subsection{积分与直流分量}
 \label{subsec:fs-integration}
@@ -374,7 +374,7 @@ $k=0$ 要\hl{单独积分}，$A_0=2T_1/T$。这里 $A_{-k}=A_k$，\hl{把正负�
 \subsection{独立谐波、定义与正交性}
 \label{subsec:dtfs-analysis-synthesis}
 
-设 $x[n+N]=x[n]$，$N$ 为正整数，取参考角频率 $\omega_0=2\pi/N$。$N$ 是基本周期时，$\omega_0$ 就是基本角频率。基函数仍取谐波相关的复指数 $\e^{\iu k\omega_0n}$。不过离散复指数有
+设 $x[n+N]=x[n]$，$N$ 为正整数，取参考角频率 $\omega_0=2\pi/N$。$N$ 是基本周期时，$\omega_0$ 就是基本角频率。基函数仍取谐波相关的复指数 $\e^{\iu k\omega_0n}$。不过，离散复指数有
 \[
   \e^{\iu(k+N)\omega_0n}=\e^{\iu k\omega_0n}\e^{\iu2\pi n}
   =\e^{\iu k\omega_0n}.
@@ -386,7 +386,7 @@ $k=0$ 要\hl{单独积分}，$A_0=2T_1/T$。这里 $A_{-k}=A_k$，\hl{把正负�
   \begin{equation}
     \boxed{x[n]=\sum_{k=0}^{N-1}a_k\e^{\iu k\omega_0n}},
     \qquad
-    a_k=\frac1N\sum_{n=0}^{N-1}x[n]\e^{-\iu k\omega_0n}.
+    \boxed{a_k=\frac1N\sum_{n=0}^{N-1}x[n]\e^{-\iu k\omega_0n}}.
     \label{eq:dtfs-analysis-synthesis}
   \end{equation}
   系数满足 $a_{k+N}=a_k$。重构式只对\blue{一组连续的独立下标}求和；分析式也只读一个周期的 $N$ 个样值。
@@ -394,7 +394,7 @@ $k=0$ 要\hl{单独积分}，$A_0=2T_1/T$。这里 $A_{-k}=A_k$，\hl{把正负�
 
 两个求和区间都可以换成任意连续 $N$ 个整数。$a_0=N^{-1}\sum_{n=0}^{N-1}x[n]$ 是一个周期的平均值。把 $a_k$ 按周期延拓是为了方便写负频率下标，独立系数仍是 $N$ 个；例如 $a_{N-1}=a_{-1}$。
 
-$1/N$ 还是从正交性来的。对整数 $k,r$，
+$1/N$ 还是从正交性得来的。对整数 $k,r$，
 \begin{equation}
   \sum_{n=0}^{N-1}\e^{\iu(k-r)\omega_0n}
   =\begin{cases}
@@ -490,7 +490,7 @@ $1/N$ 还是从正交性来的。对整数 $k,r$，
 
 实序列 $a_{-k}=a_k^*$，\red{正负频率系数互为共轭}；实偶序列系数实且偶，实奇序列系数纯虚且奇。对称性按模 $N$ 的下标看：$a_{N-k}=a_k^*$。$N$ 为偶数时，$a_0$ 和 $a_{N/2}$ 都是实数，因为这两个下标的负下标就是自己。
 
-相乘性质和连续部分的区别在\red{系数相卷积时也要按周期折回}。乘积中 $\ell+r=k+qN$ 的谐波都归到第 $k$ 个，所以系数取一个周期内的和 $\sum_{\ell=0}^{N-1}a_\ell b_{k-\ell}$，不能拿周期系数去做全整数范围的普通卷积。时域周期卷积也只加 $N$ 项，正交求和留下因子 $N$；两个恒为 $1$ 的周期序列卷出 $N$，可用来自查归一化。第七章把一周期存成有限数组，再讨论对应的循环卷积。
+相乘性质和连续部分的区别在\red{系数相卷积时也要按周期折回}。乘积中 $\ell+r=k+qN$ 的谐波都归到第 $k$ 个，所以系数取一个周期内的和 $\sum_{\ell=0}^{N-1}a_\ell b_{k-\ell}$，不能拿周期系数去做全整数范围的普通卷积。时域周期卷积也只加 $N$ 项，正交求和留下因子 $N$；两个恒为 $1$ 的周期序列卷出 $N$，可用来检查归一化。第七章把一周期存成有限数组，再讨论对应的循环卷积。
 
 离散时间伸缩没有 $x(\lambda t)$ 那么直接：$n/\lambda$ 未必是整数。表中保留常用的平移、反转和差分；插零扩展与频谱变化见\cref{sec:dtft-expansion}。
 
