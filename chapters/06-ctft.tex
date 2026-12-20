@@ -275,7 +275,7 @@ $\int_{-\infty}^{\infty}\sin(bt)/(\pi t)\dd t=\operatorname{sgn}(b)$。分别判
   \boxed{\stepfun(t)\fourierpair\frac{1}{\iu\omega}+\pi\impulse(\omega)}.
   \label{eq:ctft-step-pair}
 \end{equation}
-其中 $1/(\iu\omega)$ 表示\keyterm{主值分布}。它与零频冲激分别构成频谱的虚部和实部，见\cref{fig:ctft-step-spectrum}。
+其中 $1/(\iu\omega)$ 表示\keyterm{主值分布}，即按\cref{eq:principal-value} 的对称主值理解。它与零频冲激分别构成频谱的虚部和实部，见\cref{fig:ctft-step-spectrum}。
 
 可先给阶跃加上衰减因子。对 $\varepsilon>0$，
 \[
@@ -793,7 +793,7 @@ $2\Sa^2(\omega)$，峰值 $2$、支撑 $[-4,4]$ 对应 $8\Sa^2(2\omega)$。
 \]
 \red{较窄脉冲决定平台高度}。两矩形等宽时，平台缩成一个点，梯形退化为三角形。取 $a=2$、$b=1$、$E_1=1$、$E_2=1/2$，就得到
 $r_2\conv(r_1/2)$：支撑 $[-3,3]$，平台 $[-1,1]$、高度 $1$，变换为 $4\Sa(2\omega)\Sa(\omega)$。几何关系见\cref{fig:ctft-trapezoid-geometry}，两个具体频谱见\cref{fig:ctft-triangle-trapezoid}。
-拆分时\blue{同时匹配宽度与峰值}；只看外形相似，系数会定错。
+拆分时\blue{同时匹配宽度与峰值}。
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.96\textwidth]{06-ctft/basic/trapezoid-geometry.pdf}
@@ -1046,7 +1046,7 @@ $\impulse(t)\fourierpair 1$ 的对偶是 $1\fourierpair 2\pi\impulse(-\omega)=2\
 \subsection{由对偶得到的变换对}
 \label{sec:ctft-duality-pairs}
 
-先补\keyterm{双边指数}，后面的有理函数要用到它。对 $a>0$，
+先讲\keyterm{双边指数}，后面的有理函数要用到它。对 $a>0$，
 \[
   \e^{-a|t|}=\e^{-at}\stepfun(t)+\e^{at}\stepfun(-t).
 \]
@@ -1103,7 +1103,7 @@ $\impulse(t)\fourierpair 1$ 的对偶是 $1\fourierpair 2\pi\impulse(-\omega)=2\
 \end{equation}
 $\omega>0$ 时频谱为 $-\iu$，相位为 $-\pi/2$；$\omega<0$ 时频谱为 $\iu$，相位为 $\pi/2$。零频处频谱可取 $0$，相位在该点没有定义；其余频率的幅度都是 $1$，见\cref{fig:ctft-hilbert-spectrum}。
 
-若冲激响应为 $1/(\pi t)$，频率响应就是 $-\iu\operatorname{sgn}(\omega)$。正频率分量乘以 $-\iu$，\red{正频率移相负九十度}；负频率移相 $+\pi/2$。这个系统是 $90^\circ$ 移相器，也称为\keyterm{希尔伯特变换器（Hilbert transformer）}。$t=0$ 处的奇异性按主值理解，\blue{输入需要使卷积有定义}。
+若冲激响应为 $1/(\pi t)$，频率响应就是 $-\iu\operatorname{sgn}(\omega)$。正频率分量乘以 $-\iu$，\red{正频率移相负九十度}；负频率移相 $+\pi/2$。这个系统是 $90^\circ$ 移相器，也称为\keyterm{希尔伯特变换器（Hilbert transformer）}。$t=0$ 处的奇异性按主值理解，输入需要使卷积有定义。
 
 \begin{figure}[htbp]
   \centering
@@ -1117,8 +1117,8 @@ $\omega>0$ 时频谱为 $-\iu$，相位为 $-\pi/2$；$\omega<0$ 时频谱为 $\
 
 设 $x$ 的能量有限，且 $x(t)\fourierpair X(\iu\omega)$。则
 \begin{equation}
-  \int_{-\infty}^{\infty}|x(t)|^2\dd t
-  =\frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\iu\omega)|^2\dd\omega.
+  \boxed{\int_{-\infty}^{\infty}|x(t)|^2\dd t
+  =\frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\iu\omega)|^2\dd\omega}.
   \label{eq:ctft-parseval}
 \end{equation}
 \red{两边能量彼此相等}。$|X(\iu\omega)|^2/(2\pi)$ 是单位频率上的\keyterm{能量密度}。计算时\red{频域积分要带系数} $1/(2\pi)$，它和逆变换里的系数是同一个。\blue{能量有限才能直接用}。常数、阶跃和正弦的能量为无穷，普通积分两边都发散。
@@ -1165,7 +1165,7 @@ $\omega>0$ 时频谱为 $-\iu$，相位为 $-\pi/2$；$\omega<0$ 时频谱为 $\
 \end{figure}
 
 \begin{pitfall}[能量等式漏掉系数]
-  时域能量直接对 $|x|^2$ 积分。频域一侧必须除以 $2\pi$。漏掉这个系数时，结果会放大 $2\pi$ 倍。
+  时域能量直接对 $|x|^2$ 积分。频域一侧必须除以 $2\pi$。
 \end{pitfall}
 
 

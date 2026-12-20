@@ -209,6 +209,16 @@ $r$ 决定增长或衰减，$\omega$ 决定每前进一步转过的角度。$n$ 
 
 本课程只使用这一条，不展开测度论。后文的冲激恒等式均通过对测试函数积分验证。
 
+后文还会用到处理奇点的\keyterm{对称主值（Cauchy principal value）}。若 $t_0$ 是 $f$ 在 $[a,b]$ 内的奇点，按奇点两侧等宽截去后取极限：
+\begin{equation}
+  \operatorname{pv}\int_a^b f(t)\dd t
+  =\lim_{\varepsilon\to0^+}\left(
+    \int_a^{t_0-\varepsilon}f(t)\dd t
+    +\int_{t_0+\varepsilon}^b f(t)\dd t\right).
+  \label{eq:principal-value}
+\end{equation}
+$f$ 在奇点两侧奇对称时，两侧贡献相消，极限存在。对 $1/(t-t_0)$ 这样的奇点，两侧截去宽度不等会留下额外的有限常数，所以必须对称地挖去。多个奇点逐个按同样方式处理。
+
 \section{内积与正交展开基础}
 \label{sec:inner-product-foundations}
 

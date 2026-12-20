@@ -22,10 +22,10 @@
       X(\e^{\iu\omega})\e^{\iu\omega n}\dd\omega}.
     \label{eq:dtft-inverse}
   \end{equation}
-  记作 $x[n]\fourierpair X(\e^{\iu\omega})$。其中 $\omega$ 是离散时间角频率，单位为 $\mathrm{rad/sample}$，即每个样值间隔的弧度数。上述和式与积分\blue{须在相应的收敛意义下解释}。
+  记作 $x[n]\fourierpair X(\e^{\iu\omega})$。其中 $\omega$ 是离散时间角频率，单位为 $\mathrm{rad/sample}$，即每个样值间隔的弧度数。上述和式与积分须在相应的收敛意义下解释。
 \end{definition}
 
-正变换是求和，\red{逆变换是连续频率上的积分}。$\e^{\iu\omega}$ 表示频谱在单位圆上取值：绕一圈回到原处，频谱重复，但 \red{$\omega$ 本身仍连续}。幅度谱和相位谱照\cref{sec:ctft-magnitude-phase} 定义，只需把 $X(\iu\omega)$ 换成 $X(\e^{\iu\omega})$。
+正变换是求和，\red{逆变换是连续频率上的积分}。$\e^{\iu\omega}$ 表示频谱\blue{在单位圆上取值}：绕一圈回到原处，频谱重复，但 \red{$\omega$ 本身仍连续}。幅度谱和相位谱照\cref{sec:ctft-magnitude-phase} 定义，只需把 $X(\iu\omega)$ 换成 $X(\e^{\iu\omega})$。
 
 在 $\sum_n|x[n]|<\infty$ 时，将正变换代入逆变换，可交换求和与积分：
 \begin{align*}
@@ -42,7 +42,7 @@
   =\begin{cases}1,&n=k,\\0,&n\ne k.\end{cases}
   \label{eq:dtft-orthogonality}
 \end{equation}
-$n=k$ 时被积函数为 $1$；$n\ne k$ 时，积分两端的指数相同，差为零。因此逆变换能\red{逐个恢复样值}，包括 $n=0$。
+$n=k$ 时被积函数为 $1$；$n\ne k$ 时，积分两端的指数相同，差为零。因此逆变换能逐个恢复样值，包括 $n=0$。
 
 \subsection{频谱的周期与基本区间}
 \label{sec:dtft-periodicity}
@@ -67,7 +67,7 @@ $n=k$ 时被积函数为 $1$；$n\ne k$ 时，积分两端的指数相同，差�
 \]
 计算时\red{只积一个完整周期}。普通函数在有限个端点的取值不影响积分；边界上有冲激时，相邻周期的边界是同一个频率点，\blue{只计一次}。选一个不经过谱线的边界通常更方便。
 
-$\omega$ 与 $\omega+2r\pi$ 对应同一个复指数序列。零频和偶数倍 $\pi$ 附近变化慢，奇数倍 $\pi$ 附近逐点交替。\red{高低频按主周期判断}：只看 $|\omega|$ 的大小，会把 $\omega=\pi$ 当成最高频，还会把 $\omega=3\pi$ 当成更高频。特别地，
+$\omega$ 与 $\omega+2r\pi$ 对应同一个复指数序列。每前进一个样点，$\e^{\iu\omega n}$ 的相位增加 $\omega$，振荡快慢要按折回主周期后的位置判断：$\omega=2k\pi$ 时序列恒为 $1$，$\omega=(2k+1)\pi$ 时为 $(-1)^n$，相邻样点逐点反号。\red{高低频按主周期判断}。$\omega=3\pi$ 与 $\omega=\pi$ 只差 $2\pi$，是同一条序列，按 $|\omega|$ 的大小把它当成更高频会出错。特别地，
 \[
   \e^{\iu\pi n}=\e^{-\iu\pi n}=(-1)^n,
 \]
@@ -306,7 +306,7 @@ $\sin(\pi n)=0$，其频谱也为零。\hl{重合谱线先合并权重}。在 $[
     +\pi\sum_{k=-\infty}^{\infty}\impulse(\omega-2k\pi)}.
   \label{eq:dtft-step}
 \end{equation}
-其中 $\operatorname{pv}$ 表示在每个周期奇点附近取\keyterm{对称主值}。在 $\omega\ne2k\pi$ 处，
+其中 $\operatorname{pv}$ 表示在每个周期奇点附近取\keyterm{对称主值}，即把每个 $\omega=2k\pi$ 两侧等宽挖去后取极限，定义见\cref{eq:principal-value}。奇点附近 $\frac{1}{1-\e^{-\iu\omega}}\sim\frac{1}{\iu(\omega-2k\pi)}$，奇异部分是奇函数，两侧等宽挖去后虚部相消，极限才存在。在 $\omega\ne2k\pi$ 处，
 \[
   \frac{1}{1-\e^{-\iu\omega}}
   =\frac12-\frac{\iu}{2}\cot\frac{\omega}{2}.
