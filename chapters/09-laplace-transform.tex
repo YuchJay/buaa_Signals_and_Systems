@@ -190,7 +190,7 @@ $y_{\mathrm h}(t)$ 是齐次解，即右端取零后方程
   \[
     \boxed{y(t)=\bigl(t\e^{-t}-\e^{-t}+\e^{-2t}\bigr)\stepfun(t)}.
   \]
-  \cref{fig:laplace-second-order-time-domain} 中的 $t\e^{-t}$ 来自输入指数与特征根重合。后文的\cref{eg:laplace-repeated-pole-response} 用拉氏变换求解同一题，二重极点会给出相同的时间因子。
+  \cref{fig:laplace-second-order-time-domain} 中的 $t\e^{-t}$ 来自输入指数与特征根重合。后文的\cref{eg:laplace-repeated-pole-response} 用拉氏变换求解同一题，会得到相同的 $t\e^{-t}$ 因子。
 \end{example}
 
 \begin{figure}[H]
@@ -248,6 +248,22 @@ $y_{\mathrm h}(t)$ 是齐次解，即右端取零后方程
 \end{align}
 反演积分沿 $s$ 平面中实部固定为 $\sigma$ 的竖直直线进行；\red{这条线必须选在 ROC 内}。虚轴不在 ROC 中时，$X(\iu\omega)$ 就不是该信号的傅里叶变换。
 
+本章遇到的变换式大多是 $s$ 的两个多项式之比，描述这类变换要用到零点与极点。
+
+\begin{definition}[有理拉普拉斯变换的零点与极点]
+  \label{def:laplace-zeros-poles}
+  形如
+  \[
+    X(s)=\frac{B(s)}{A(s)}
+    =\frac{b_Ms^M+\cdots+b_1s+b_0}
+           {a_Ns^N+\cdots+a_1s+a_0},
+    \qquad a_N\ne0
+  \]
+  的变换称为\keyterm{有理拉普拉斯变换（rational Laplace transform）}，其中分子、分母都是 $s$ 的多项式。约去公因子后，分子的根称为\keyterm{零点（zero）}，该处 $X(s)=0$；分母的根称为\keyterm{极点（pole）}，该处 $X(s)$ 趋于无穷。根重复 $m$ 次时称为 $m$ 重零点或 $m$ 重极点。
+\end{definition}
+
+在 $s$ 平面上\hl{用圆圈标出零点、叉号标出极点}，得到的图称为\keyterm{零极点图（pole-zero plot）}。\red{约分消去的根不再算零点或极点}；除一个常数倍外，有理式由全部零点和极点决定，\blue{连同 ROC 才能确定原信号}。
+
 \subsection{单边指数与双边指数}
 \label{subsec:laplace-exponential-examples}
 
@@ -265,7 +281,7 @@ $y_{\mathrm h}(t)$ 是齐次解，即右端取零后方程
   =\frac{1}{s+a}, \qquad \operatorname{Re}\{s\}<-a}.
   \label{eq:laplace-left-exponential}
 \end{align}
-第二个积分在 $t\to-\infty$ 时收敛，要求 $\operatorname{Re}\{s+a\}<0$。两种信号对应相同的代数式，但一个从右侧收敛，一个从左侧收敛；\red{只看代数式，定不出是哪一个信号}。
+第二个积分在 $t\to-\infty$ 时收敛，要求 $\operatorname{Re}\{s+a\}<0$。两种信号对应相同的代数式，但一个从右侧收敛，一个从左侧收敛；只看代数式，\red{定不出}是哪一个信号。
 
 \begin{example}[同一有理式对应的三种信号]
   给定
@@ -931,7 +947,7 @@ y(t).
 \subsection{由积分器构成的方框图}
 \label{subsec:laplace-integrator-block-diagram}
 
-方框图用箭头表示信号的传递方向，用元件表示每一步运算。\cref{fig:laplace-block-elements} 给出三种基本元件：加法器输出各输入支路的和；数乘器输出输入的 $k$ 倍；积分器的输入 $v(t)$ 是输出 $q(t)$ 的导数，即
+方框图用箭头表示信号的传递方向，用元件表示每一步运算。\cref{fig:laplace-block-elements} 给出三种基本元件：\red{加法器}输出各输入支路的和；\red{数乘器}输出输入的 $k$ 倍；\red{积分器}的输入 $v(t)$ 是输出 $q(t)$ 的导数，即
 \[
   q'(t)=v(t),\qquad q(t)=q(t_0)+\int_{t_0}^{t}v(\tau)\dd\tau.
 \]
@@ -1164,7 +1180,7 @@ y(t).
       -\sum_{k=0}^{n-1}s^{n-1-k}x^{(k)}(0^-).
   \label{eq:laplace-unilateral-derivative}
 \end{align}
-因此，初始状态以单独的代数项进入变换后的方程。\red{开关前状态必须保留}。单边反演只确定 $t\geq0$ 的响应；非零初始状态题不据此把输出在负时间延拓为零。
+因此，初始状态以单独的代数项进入变换后的方程。\red{开关前状态必须保留}。
 
 对一个给定的输入输出方程，总响应按两部分相加：
 \begin{equation}

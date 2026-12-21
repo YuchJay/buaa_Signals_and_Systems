@@ -15,7 +15,7 @@ $N$ 阶\keyterm{线性常系数差分方程（linear constant-coefficient differ
   \sum_{k=0}^{N}a_ky[n-k]=\sum_{k=0}^{M}b_kx[n-k],
   \label{eq:dt-lccde}
 \end{equation}
-其中 $a_0\neq0$。与连续时间的微分方程一样，它给出的是\red{隐式（implicit）关系}：约束了输入序列与输出各延时样值之间的联系，没有把 $y[n]$ 显式写成输入的函数。
+其中 $a_0\neq0$。与连续时间的微分方程一样，它给出的是\red{隐式（implicit）关系}：约束了输入序列与输出各延时样值之间的联系，但没有把 $y[n]$ 显式写成输入的函数。
 
 离散情形比连续情形多一条捷径。把含 $y[n]$ 的项留在左边、其余移到右边，两边同除以 $a_0$，
 \begin{equation}
@@ -41,7 +41,6 @@ $N$ 阶\keyterm{线性常系数差分方程（linear constant-coefficient differ
     $y[-2]=-4$。故 $y[n]=-\left(\frac12\right)^n\stepfun[-n-1]$，
     对应非因果系统。
   \end{itemize}
-  \red{差分方程本身不构成一个确定的系统}，与连续时间的情形相同。
 \end{example}
 
 \subsection{初始松弛：因果 LTI 对辅助条件的要求}
@@ -180,9 +179,9 @@ $x[n-k]$、$y[n-k]$ 如何逐步累积成系统的记忆。把同一个方程移
 \begin{definition}[双边 Z 变换]
   对离散时间序列 $x[n]$，其\keyterm{双边 Z 变换}定义为
   \begin{equation}
-    X(z)=\ZT\{x[n]\}
+    \boxed{X(z)=\ZT\{x[n]\}
     =\sum_{n=-\infty}^{+\infty}x[n]z^{-n},
-    \qquad z\in\C.
+    \qquad z\in\C}.
     \label{eq:z-transform-definition}
   \end{equation}
   使级数绝对收敛的 $z$ 的集合称为 $X(z)$ 的收敛域
@@ -594,7 +593,6 @@ $z=\infty$ 外，所有有限非零 $z$ 都收敛。右边、左边和双边序�
   对应的位置是单位圆。可以把 $\iu\omega$ 轴沿图示的频率方向
   \red{卷曲、闭合成一个圆}：左、右两侧的区域随之对应到圆内、圆外，
   竖直带状区域对应到环带。
-  这句话只用来帮助记住收敛域的形状，真正判断时仍要\blue{回到级数是否绝对收敛}。
 \end{intuition}
 判断一个有理式对应哪一个序列，必须\red{把极点和 ROC 一起看}。
 
